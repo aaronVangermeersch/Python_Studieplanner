@@ -1,0 +1,17 @@
+# gecompileerde Python-bestanden
+__pycache__/
+*.py[cod]
+
+# de database zelf (het schema staat in de code)
+*.db
+
+# instellingen die per computer verschillen
+settings.py
+
+# virtuele omgeving
+.venv/
+venv/
+
+# notities en instellingen voor Claude, niet voor de repo
+CLAUDE.md
+.claude/
