@@ -47,3 +47,17 @@ bij de eerste start.
 ```
 python main.py
 ```
+
+## Tests
+
+De tests staan in `tests/` en gebruiken pytest. Ze werken met een tijdelijke database in het
+geheugen, dus je echte database blijft onaangeroerd. Je hebt er geen `settings.py` voor nodig.
+
+Met de virtuele omgeving geactiveerd, vanuit de projectmap:
+
+```
+python -m pytest
+```
+
+Gebruik `python -m pytest` en niet alleen `pytest`: zo staat de projectmap op het zoekpad
+en vindt Python het package `studieplanner`.

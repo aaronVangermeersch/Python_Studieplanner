@@ -1,5 +1,6 @@
 """Startpunt van de studieplanner. Voorlopig: test of beide tabellen werken."""
 
+import sqlite3
 import sys
 
 from studieplanner.database import Database
@@ -13,8 +14,11 @@ except ModuleNotFoundError:
 def main():
     """Open de database, voeg één vak en één taak toe en toon de inhoud van beide tabellen."""
     db = Database(settings.DB_PAD)
-    vak_id = db.voeg_vak_toe("Programming in Python")
-    db.voeg_taak_toe(vak_id, "Projectstructuur opzetten", "2026-12-20", 2)
+    try:
+        vak_id = db.voeg_vak_toe("Programming in Python")
+        db.voeg_taak_toe(vak_id, "Projectstructuur opzetten", "2026-12-20", 2)
+    except sqlite3.IntegrityError:
+        print("Het testvak bestaat al, er is niets toegevoegd.")
 
     print("Vakken:")
     for vak in db.geef_vakken():

@@ -19,7 +19,7 @@ class Database:
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS vakken (
                 id INTEGER PRIMARY KEY,
-                naam TEXT NOT NULL
+                naam TEXT NOT NULL UNIQUE
             )
         """)
         cursor.execute("""
