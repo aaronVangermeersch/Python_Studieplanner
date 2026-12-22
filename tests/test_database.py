@@ -42,3 +42,12 @@ def test_taak_bij_onbestaand_vak_geeft_fout(db):
     """De foreign key moet een taak weigeren bij een vak dat niet bestaat."""
     with pytest.raises(sqlite3.IntegrityError):
         db.voeg_taak_toe(999, "Spooktaak", "2027-01-10", 1)
+
+
+def test_markeer_klaar_wijzigt_alleen_die_taak(db):
+    """Een klare taak verdwijnt uit de open taken; de andere taak blijft open."""
+    vak_id = db.voeg_vak_toe("Wiskunde")
+    klaar_id = db.voeg_taak_toe(vak_id, "Oefeningen", "2027-01-10", 1.5)
+    open_id = db.voeg_taak_toe(vak_id, "Samenvatting", "2027-01-12", 3)
+    db.markeer_klaar(klaar_id)
+    assert [taak.id for taak in db.geef_open_taken()] == [open_id]

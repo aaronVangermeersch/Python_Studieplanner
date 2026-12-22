@@ -8,8 +8,15 @@ Project voor het vak Programming in Python (Hogeschool VIVES).
 
 ## Huidige stand
 
-`main.py` maakt de database aan als die nog niet bestaat, voegt één testvak en één testtaak
-toe en toont de inhoud van beide tabellen. Het menu volgt later.
+Via een menu in de terminal kan je:
+
+1. alle vakken tonen
+2. de openstaande taken tonen, gesorteerd op deadline
+3. een taak als klaar markeren
+4. de deadline van een taak wijzigen
+
+Vakken en taken toevoegen kan nog niet via het menu. Een lege database krijgt daarom bij de
+start één testvak en één testtaak.
 
 ## Installatie
 

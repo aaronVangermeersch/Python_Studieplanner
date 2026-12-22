@@ -68,6 +68,22 @@ class Database:
         # De kolommen in de SELECT staan in dezelfde volgorde als de velden van Taak.
         return [Taak(*rij) for rij in cursor.fetchall()]
 
+    def geef_open_taken(self):
+        """Geef de openstaande taken terug als lijst van Taak-objecten, gesorteerd op deadline."""
+        return [taak for taak in self.geef_taken() if taak.status == "open"]
+
+    def markeer_klaar(self, taak_id):
+        """Zet de status van een taak op 'klaar'."""
+        cursor = self.connectie.cursor()
+        cursor.execute("UPDATE taken SET status = ? WHERE id = ?", ("klaar", taak_id))
+        self.connectie.commit()
+
+    def wijzig_deadline(self, taak_id, deadline):
+        """Geef een taak een nieuwe deadline (JJJJ-MM-DD)."""
+        cursor = self.connectie.cursor()
+        cursor.execute("UPDATE taken SET deadline = ? WHERE id = ?", (deadline, taak_id))
+        self.connectie.commit()
+
     def sluit(self):
         """Sluit de connectie met de database."""
         self.connectie.close()
