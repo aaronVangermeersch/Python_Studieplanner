@@ -14,9 +14,10 @@ Via een menu in de terminal kan je:
 2. de openstaande taken tonen, gesorteerd op deadline
 3. een taak als klaar markeren
 4. de deadline van een taak wijzigen
+5. een vak toevoegen
+6. een taak toevoegen bij een vak
 
-Vakken en taken toevoegen kan nog niet via het menu. Een lege database krijgt daarom bij de
-start één testvak en één testtaak.
+De eerste keer is de database leeg: voeg eerst een vak toe, daarna taken.
 
 ## Installatie
 

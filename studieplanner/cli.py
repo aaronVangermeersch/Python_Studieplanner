@@ -7,6 +7,8 @@ MENU = """
 2. Openstaande taken tonen
 3. Taak als klaar markeren
 4. Deadline van een taak wijzigen
+5. Vak toevoegen
+6. Taak toevoegen
 0. Stoppen"""
 
 
@@ -16,7 +18,7 @@ def toon_vakken(db):
     if not vakken:
         print("Er zijn nog geen vakken.")
     for vak in vakken:
-        print(f"- {vak.naam}")
+        print(f"[{vak.id}] {vak.naam}")
 
 
 def toon_open_taken(db):
@@ -46,6 +48,17 @@ def kies_open_taak(db):
     return taak_id
 
 
+def lees_deadline():
+    """Vraag een deadline; geef ze terug als JJJJ-MM-DD, of None bij een ongeldige datum."""
+    try:
+        datum = datetime.strptime(input("Deadline (JJJJ-MM-DD): "), "%Y-%m-%d")
+    except ValueError:
+        print("Dat is geen geldige datum.")
+        return None
+    # strptime aanvaardt ook 2027-1-5; zonder voorloopnullen klopt sorteren op tekst niet.
+    return datum.strftime("%Y-%m-%d")
+
+
 def markeer_klaar(db):
     """Vraag een taak en markeer ze als klaar."""
     taak_id = kies_open_taak(db)
@@ -59,15 +72,58 @@ def wijzig_deadline(db):
     taak_id = kies_open_taak(db)
     if taak_id is None:
         return
-    try:
-        datum = datetime.strptime(input("Nieuwe deadline (JJJJ-MM-DD): "), "%Y-%m-%d")
-    except ValueError:
-        print("Dat is geen geldige datum.")
+    deadline = lees_deadline()
+    if deadline is None:
         return
-    # strptime aanvaardt ook 2027-1-5; zonder voorloopnullen klopt sorteren op tekst niet.
-    deadline = datum.strftime("%Y-%m-%d")
     db.wijzig_deadline(taak_id, deadline)
     print(f"De deadline is nu {deadline}.")
+
+
+def voeg_vak_toe(db):
+    """Vraag een naam en voeg het vak toe als het nog niet bestaat."""
+    naam = input("Naam van het vak: ").strip()
+    if not naam:
+        print("De naam mag niet leeg zijn.")
+    elif naam in {vak.naam for vak in db.geef_vakken()}:
+        print("Dat vak bestaat al.")
+    else:
+        db.voeg_vak_toe(naam)
+        print(f"{naam} is toegevoegd.")
+
+
+def voeg_taak_toe(db):
+    """Vraag de gegevens van een taak en voeg ze toe bij een bestaand vak."""
+    toon_vakken(db)
+    vakken = {vak.id: vak for vak in db.geef_vakken()}
+    if not vakken:
+        return
+    try:
+        vak = vakken[int(input("Nummer van het vak: "))]
+    except ValueError:
+        print("Dat is geen geldig nummer.")
+        return
+    except KeyError:
+        print("Er is geen vak met dat nummer.")
+        return
+
+    titel = input("Titel: ").strip()
+    if not titel:
+        print("De titel mag niet leeg zijn.")
+        return
+    deadline = lees_deadline()
+    if deadline is None:
+        return
+    try:
+        uren = float(input("Geschatte uren: ").replace(",", "."))
+    except ValueError:
+        print("Dat is geen geldig aantal uren.")
+        return
+    # De bovengrens weert ook "inf" en "nan", die float() gewoon aanvaardt.
+    if not 0 < uren <= 1000:
+        print("Geef een aantal uren tussen 0 en 1000.")
+        return
+    db.voeg_taak_toe(vak.id, titel, deadline, uren)
+    print(f"{titel} is toegevoegd bij {vak.naam}.")
 
 
 def start_menu(db):
@@ -77,6 +133,8 @@ def start_menu(db):
         "2": toon_open_taken,
         "3": markeer_klaar,
         "4": wijzig_deadline,
+        "5": voeg_vak_toe,
+        "6": voeg_taak_toe,
     }
     while True:
         print(MENU)
