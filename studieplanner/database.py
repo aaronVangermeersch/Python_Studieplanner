@@ -2,6 +2,8 @@
 
 import sqlite3
 
+from studieplanner.models import Taak, Vak
+
 
 class Database:
     """Beheert de connectie met de SQLite-database en voert alle queries uit."""
@@ -52,18 +54,19 @@ class Database:
         return cursor.lastrowid
 
     def geef_vakken(self):
-        """Geef alle vakken terug als lijst van tupels (id, naam)."""
+        """Geef alle vakken terug als lijst van Vak-objecten, gesorteerd op naam."""
         cursor = self.connectie.cursor()
         cursor.execute("SELECT id, naam FROM vakken ORDER BY naam")
-        return cursor.fetchall()
+        return [Vak(*rij) for rij in cursor.fetchall()]
 
     def geef_taken(self):
-        """Geef alle taken terug als lijst van tupels, gesorteerd op deadline."""
+        """Geef alle taken terug als lijst van Taak-objecten, gesorteerd op deadline."""
         cursor = self.connectie.cursor()
         cursor.execute(
             "SELECT id, vak_id, titel, deadline, geschatte_uren, status FROM taken ORDER BY deadline"
         )
-        return cursor.fetchall()
+        # De kolommen in de SELECT staan in dezelfde volgorde als de velden van Taak.
+        return [Taak(*rij) for rij in cursor.fetchall()]
 
     def sluit(self):
         """Sluit de connectie met de database."""

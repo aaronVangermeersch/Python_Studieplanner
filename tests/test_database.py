@@ -5,6 +5,7 @@ import sqlite3
 import pytest
 
 from studieplanner.database import Database
+from studieplanner.models import Taak, Vak
 
 
 @pytest.fixture
@@ -18,7 +19,7 @@ def db():
 def test_vak_toevoegen_en_terugvinden(db):
     """Een toegevoegd vak staat daarna in de tabel vakken, met het id dat teruggegeven werd."""
     vak_id = db.voeg_vak_toe("Programming in Python")
-    assert db.geef_vakken() == [(vak_id, "Programming in Python")]
+    assert db.geef_vakken() == [Vak(vak_id, "Programming in Python")]
 
 
 def test_vak_twee_keer_toevoegen_geeft_fout(db):
@@ -31,9 +32,10 @@ def test_vak_twee_keer_toevoegen_geeft_fout(db):
 def test_nieuwe_taak_is_standaard_open(db):
     """Een nieuwe taak krijgt status 'open' zonder dat we die zelf meegeven."""
     vak_id = db.voeg_vak_toe("Wiskunde")
-    db.voeg_taak_toe(vak_id, "Oefeningen hoofdstuk 3", "2027-01-10", 1.5)
-    taak = db.geef_taken()[0]
-    assert taak[5] == "open"
+    taak_id = db.voeg_taak_toe(vak_id, "Oefeningen hoofdstuk 3", "2027-01-10", 1.5)
+    assert db.geef_taken() == [
+        Taak(taak_id, vak_id, "Oefeningen hoofdstuk 3", "2027-01-10", 1.5, "open")
+    ]
 
 
 def test_taak_bij_onbestaand_vak_geeft_fout(db):
