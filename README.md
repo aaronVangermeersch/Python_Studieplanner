@@ -6,7 +6,7 @@ met twee tabellen, `vakken` en `taken`.
 
 Project voor het vak Programming in Python (Hogeschool VIVES).
 
-## Huidige stand
+## Features
 
 Via een menu in de terminal kan je:
 
@@ -29,6 +29,7 @@ De eerste keer is de database leeg: voeg eerst een vak toe, daarna taken.
    python -m venv .venv
    .venv\Scripts\Activate.ps1
    ```
+   Op Mac of Linux activeer je met `source .venv/bin/activate`.
 3. Installeer de packages:
    ```
    pip install -r requirements.txt
@@ -43,7 +44,8 @@ computer kan verschillen. Maak het aan vanuit het voorbeeld:
 copy settings_example.py settings.py
 ```
 
-Pas daarna de waarden in `settings.py` aan:
+Op Mac of Linux gebruik je `cp` in plaats van `copy`. De standaardwaarden werken meteen; pas ze
+alleen aan als je de bestanden op een andere plaats wil:
 
 | Variabele | Betekenis |
 |-----------|-----------|
@@ -52,6 +54,31 @@ Pas daarna de waarden in `settings.py` aan:
 
 De database hoef je niet zelf te maken: het programma maakt het bestand en de tabellen aan
 bij de eerste start.
+
+Wil je de voorbeelddatabase gebruiken, zet `voorbeeld.db` dan naast `main.py` en vervang in
+`settings.py` de naam `studieplanner.db` door `voorbeeld.db`.
+
+## Structuur van de database
+
+**vakken**
+
+| Kolom | Type | Uitleg |
+|-------|------|--------|
+| `id` | INTEGER | primaire sleutel |
+| `naam` | TEXT | verplicht en uniek |
+
+**taken**
+
+| Kolom | Type | Uitleg |
+|-------|------|--------|
+| `id` | INTEGER | primaire sleutel |
+| `vak_id` | INTEGER | verwijst naar `vakken.id` |
+| `titel` | TEXT | verplicht |
+| `deadline` | TEXT | datum als `JJJJ-MM-DD` |
+| `geschatte_uren` | REAL | verplicht |
+| `status` | TEXT | `open` (standaard) of `klaar` |
+
+Eén vak kan meerdere taken hebben; elke taak hoort bij precies één vak.
 
 ## Starten
 

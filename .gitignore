@@ -17,7 +17,3 @@ venv/
 
 # projectinstellingen van Spyder
 .spyproject/
-
-# notities en instellingen voor Claude, niet voor de repo
-CLAUDE.md
-.claude/
