@@ -1,6 +1,9 @@
 """Het menu: alle input() en print() van de studieplanner, zonder SQL."""
 
+import os
 from datetime import datetime
+
+from studieplanner.reports import exporteer_rapport
 
 MENU = """
 1. Alle vakken tonen
@@ -9,6 +12,7 @@ MENU = """
 4. Deadline van een taak wijzigen
 5. Vak toevoegen
 6. Taak toevoegen
+7. Rapport exporteren naar CSV
 0. Stoppen"""
 
 
@@ -126,7 +130,18 @@ def voeg_taak_toe(db):
     print(f"{titel} is toegevoegd bij {vak.naam}.")
 
 
-def start_menu(db):
+def exporteer(db, rapport_pad):
+    """Exporteer het rapport en toon waar het bestand staat."""
+    try:
+        exporteer_rapport(db, rapport_pad)
+    except OSError as fout:
+        # Meestal staat het vorige rapport nog open in Excel.
+        print(f"Het rapport kon niet opgeslagen worden: {fout}")
+    else:
+        print(f"Het rapport is opgeslagen in {os.path.abspath(rapport_pad)}")
+
+
+def start_menu(db, rapport_pad):
     """Toon het menu en voer keuzes uit tot de gebruiker stopt."""
     acties = {
         "1": toon_vakken,
@@ -141,7 +156,9 @@ def start_menu(db):
         keuze = input("Keuze: ")
         if keuze == "0":
             break
-        if keuze in acties:
+        if keuze == "7":
+            exporteer(db, rapport_pad)
+        elif keuze in acties:
             acties[keuze](db)
         else:
             print("Kies een nummer uit het menu.")

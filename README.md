@@ -16,6 +16,8 @@ Via een menu in de terminal kan je:
 4. de deadline van een taak wijzigen
 5. een vak toevoegen
 6. een taak toevoegen bij een vak
+7. een rapport exporteren naar CSV: per vak het aantal openstaande taken en de geschatte uren,
+   plus een lijst van alle openstaande taken met hun deadline
 
 De eerste keer is de database leeg: voeg eerst een vak toe, daarna taken.
 
@@ -46,6 +48,7 @@ Pas daarna de waarden in `settings.py` aan:
 | Variabele | Betekenis |
 |-----------|-----------|
 | `DB_PAD`  | Pad naar het databasebestand. Standaard `studieplanner.db` naast `main.py`. |
+| `RAPPORT_PAD` | Pad naar het CSV-rapport. Standaard `rapport.csv` naast `main.py`. Een nieuwe export overschrijft het vorige rapport. |
 
 De database hoef je niet zelf te maken: het programma maakt het bestand en de tabellen aan
 bij de eerste start.

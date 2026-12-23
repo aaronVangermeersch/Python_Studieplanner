@@ -15,7 +15,7 @@ def main():
     """Open de database, start het menu en sluit de database daarna."""
     db = Database(settings.DB_PAD)
     try:
-        start_menu(db)
+        start_menu(db, settings.RAPPORT_PAD)
     finally:
         db.sluit()
 

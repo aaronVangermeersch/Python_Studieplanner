@@ -5,6 +5,9 @@ __pycache__/
 # de database zelf (het schema staat in de code)
 *.db
 
+# het geëxporteerde rapport
+rapport.csv
+
 # instellingen die per computer verschillen
 settings.py
 
